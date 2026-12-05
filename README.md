@@ -1,4 +1,4 @@
-# EDU-6R — Dây chuyền robot xử lý pin · v4.3.0
+# Dây chuyền robot xử lý pin 
 
 Mô phỏng học tập một dây chuyền xử lý bộ pin với ba robot 6 bậc EDU-6R chạy song song:
 
@@ -11,16 +11,6 @@ Mô phỏng học tập một dây chuyền xử lý bộ pin với ba robot 6 b
 Pin lỗi bị cơ cấu đẩy loại vào thùng lỗi. Hướng dẫn đầy đủ: [docs/HUONG-DAN-HE-THONG.md](docs/HUONG-DAN-HE-THONG.md). Thao tác tay dạy: [docs/TEACH-PENDANT.md](docs/TEACH-PENDANT.md). Kết quả kiểm chứng: [docs/VALIDATION.md](docs/VALIDATION.md).
 
 
-## Mã nguồn trên GitHub
-
-Bản chọn lọc từ **BTL Robot final**, cập nhật ngày 05/12/2026. Bao gồm thay đổi bỏ các tấm hàng rào và cửa vàng trong suốt khỏi cảnh 3D; logic liên động và kiểm tra va chạm vẫn giữ nguyên.
-
-- [Cấu trúc mã nguồn, frontend và đối chiếu repo tham khảo](docs/REPOSITORY-GUIDE.md).
-- [Kết quả kiểm tra bản tải lên: 35 test backend, 18 test frontend, build và API](docs/GITHUB-VALIDATION.md).
-- Có sẵn `frontend/dist` để chạy bằng Python, không cần cài Node.js khi chỉ sử dụng.
-- Khi sửa giao diện: `cd frontend`, chạy `npm ci`, rồi `npm run build`.
-- Mô phỏng cần API Python; GitHub Pages hoặc Live Server chỉ phục vụ file tĩnh không thay thế backend.
-- PDF/video tham chiếu, Word xuất sẵn, ảnh tài liệu cũ, thư viện cài đặt và dữ liệu tạm không nằm trong bản tải lên này.
 
 ## Khởi chạy
 
@@ -58,7 +48,6 @@ Cảnh báo:
 | W04 | Dừng bảo vệ |
 | W05 | TEACH/CODE: không mở kẹp vì pin chưa nằm trên chỗ đỡ |
 
-## Có gì mới trong v4.3
 
 ### Tốc độ
 
