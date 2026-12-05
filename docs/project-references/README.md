@@ -1,7 +1,7 @@
 # Bộ tài liệu dùng chung cho Project Vibe coding RBT
 
 
-> Bản chọn lọc trên GitHub: thư mục này chỉ giữ các nguồn tham chiếu dạng văn bản (test/script/chỉ mục/manifest). Hai PDF và video không được tải lên. Manifest mô tả nguồn gốc bản đầy đủ, không phải danh sách file có sẵn trong checkout này. Muốn đối chiếu các trang PDF hoặc xem video, cần bổ sung tài liệu gốc do người dùng cung cấp; không coi test tham chiếu là test của BTL Robot.
+> **Tài liệu tham chiếu chính:** [Tài liệu thí nghiệm Kỹ thuật robot — All_TN-Robot.pdf](All_TN-Robot.pdf), Bộ môn Điều khiển Tự Động, Trường ĐHBK TP.HCM, T8/2023. Bản PDF gốc gồm 85 trang, là cơ sở tham khảo về vận hành robot, Teach Pendant, lập trình JOB và phối hợp I/O với Machine Controller. Bản này được đính kèm nguyên vẹn trong repository. PDF bổ trợ `huong_dan_thi_nghiem_robot.pdf` và video chưa được tải lên; manifest mô tả bộ nguồn đầy đủ. Các test/script tham chiếu không phải bộ test độc lập của BTL Robot.
 
 Người dùng cung cấp bộ nguồn này ngày 04/12/2026 và yêu cầu các chat của Project bám sát khi phân tích, phát triển và kiểm chứng hệ thống BTL Robot. `AGENTS.md` tại thư mục gốc trỏ tới bộ nguồn này.
 
@@ -9,7 +9,7 @@ Người dùng cung cấp bộ nguồn này ngày 04/12/2026 và yêu cầu các
 
 | File tương đối từ thư mục này | Vai trò đối chiếu |
 | --- | --- |
-| `All_TN-Robot.pdf` | Tài liệu thực hành robot do người dùng chỉ định; đọc đúng phần/trang liên quan trước khi diễn giải yêu cầu. |
+| [All_TN-Robot.pdf](All_TN-Robot.pdf) | **Tài liệu tham chiếu chính:** thuật ngữ, vận hành, tay dạy, lập trình robot và phối hợp I/O. Đọc đúng phần/trang liên quan trước khi diễn giải yêu cầu. |
 | `huong_dan_thi_nghiem_robot.pdf` | Hướng dẫn thí nghiệm robot do người dùng chỉ định; đối chiếu thao tác và quy trình. |
 | `MotoLab/tests/test_core.py` | Kiểm thử INFORM, Ladder, Motion, servo, va chạm và Ethernet UDP của MotoLab. |
 | `MotoLab/tests/test_kin.py` | Kiểm thử động học kiểu MotoMINI, FK/IK và các chuyển đổi tọa độ/xung của MotoLab; không áp số liệu trực tiếp lên EDU-6R. |
@@ -55,7 +55,7 @@ Không có thao tác gửi tin nhắn vào các chat khác hoặc tải tài li�
 
 ## Video tham khảo do người dùng cung cấp
 
-- File: [video-phong-thi-nghiem.mp4](video-phong-thi-nghiem.mp4), bản sao nguyên vẹn từ `C:/Users/MinhThuan/Videos/Captures/video kham khao he thong phong TN.mp4`.
+- File trong bộ nguồn đầy đủ (không đính kèm GitHub): `video-phong-thi-nghiem.mp4`, bản sao nguyên vẹn từ `C:/Users/MinhThuan/Videos/Captures/video kham khao he thong phong TN.mp4`.
 - Dung lượng: 31,310,122 byte; thời lượng 71.86 giây; 1088 x 604, khoảng 30 fps.
 - SHA-256: `1B1F0D634A68125BD2A68B9081EC836C346381CDA32F3BBE8DD50BFDD430B937`.
 - Đã xem các khung hình cách nhau 6 giây từ đầu tới 66 giây và khung hình tại giây 71. Các khung này chỉ hiển thị cửa sổ dòng lệnh chọn cảnh (đã nhập 3); chưa thấy chuyển động robot. Không dùng bản ghi này để suy ra vận tốc hay thời gian chu kỳ của robot; chưa phân tích âm thanh.

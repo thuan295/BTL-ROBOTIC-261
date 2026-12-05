@@ -24,3 +24,6 @@ node_modules/
 *.7z
 ~$*
 # frontend/dist is intentionally tracked for the Python-only launcher.
+
+# Primary laboratory reference explicitly included in the documentation.
+!docs/project-references/All_TN-Robot.pdf

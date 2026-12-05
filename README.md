@@ -9,21 +9,33 @@
 ![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 
-[Chạy nhanh](#chạy-nhanh) · [Quy trình](#quy-trình-dây-chuyền) · [TEACH & lưu điểm](#teach--lưu-điểm) · [Cấu trúc code](#cấu-trúc-code) · [Tài liệu](docs/README.md)
+[Giới thiệu](#giới-thiệu-tổng-quan) · [Chạy nhanh](#chạy-nhanh) · [Quy trình](#quy-trình-dây-chuyền) · [TEACH & lưu điểm](#teach--lưu-điểm) · [Tổ chức phần mềm](#cấu-trúc-tổ-chức-phần-mềm) · [Tài liệu](docs/README.md)
 
 </div>
 
-## Hệ thống làm gì?
+# BTL ROBOTIC 261 — Hệ thống mô phỏng 3D dây chuyền xử lý pin đa robot
 
-Pin đi qua cảm biến kiểm tra, được đưa vào đồ gá, lắp và siết bu lông rồi xếp vào thùng thành phẩm. Ba robot phối hợp bằng lịch song song và token liên động; pin lỗi được đẩy sang thùng loại.
+## Giới thiệu tổng quan
 
-| Robot | Công việc | Điểm cần quan sát |
-|:---:|---|---|
-| **R3** | Gắp pin từ cuối băng tải, cấp vào đồ gá | Cảm biến IN#1, đầu kẹp và vùng đồ gá |
-| **R1** | Lắp và siết bu lông từ phía dưới đồ gá | Kẹp đồ gá, bộ cấp bu lông, trục vặn |
-| **R2** | Gắp pin đã hoàn tất, xếp vào thùng | Đồ gá đã mở, R3 rời vùng, vị trí xếp thùng |
+**BTL ROBOTIC 261** là hệ thống mô phỏng ba chiều trên nền tảng web, tái hiện quá trình **cấp pin, định vị và kẹp chặt, lắp–siết bu lông, phân loại và xếp thành phẩm** trong một dây chuyền tự động. Mô hình tích hợp ba tay máy nối tiếp **EDU-6R, mỗi tay máy có 6 bậc tự do**, phối hợp đồng thời theo lịch chuyển động và tín hiệu liên động:
 
-Có hai cách sử dụng: **AUTO dây chuyền** để theo dõi toàn bộ quy trình, và **TEACH / JOB CODE** để điều khiển, dạy điểm, viết chương trình cho từng robot.
+1. **Robot cấp phôi R3 — đầu công tác dạng kẹp:** gắp pin đã dừng tại cảm biến cuối băng tải, di chuyển qua các vị trí trung gian và đặt pin vào đồ gá định vị 3-2-1. Pin không đạt kết quả kiểm tra được cơ cấu đẩy loại đưa sang thùng lỗi.
+2. **Robot lắp ráp R1 — đầu công tác vặn bu lông:** được gá ngược bên dưới đồ gá, thực hiện tiếp cận, lắp và siết các vị trí bu lông khi pin đã được định vị và kẹp chặt; hỗ trợ cấu hình 4, 6 hoặc 8 bu lông.
+3. **Robot vận chuyển thành phẩm R2 — đầu công tác dạng kẹp:** tiếp nhận pin sau khi hoàn tất siết và mở đồ gá, đưa pin đến thùng thành phẩm và xếp theo các lớp. Việc đi vào vùng đồ gá phụ thuộc các điều kiện liên động với R1 và R3.
+
+Phần mềm kết hợp **Python** để xử lý trạng thái mô phỏng, tính toán động học và điều phối chuyển động với **React + Three.js** để xây dựng giao diện giám sát, cảnh 3D và tay dạy ảo. **Vite** phục vụ phát triển và đóng gói frontend; khi sử dụng bản đã build, người dùng khởi chạy bằng máy chủ Python đi kèm.
+
+Hệ thống phục vụ học tập và thực hành **động học thuận/ngược, chuyển động MOVJ/MOVL, dạy và lưu điểm, lập trình JOB, giám sát I/O và phối hợp nhiều robot**. Người dùng có thể vận hành dây chuyền tự động hoặc chuyển sang TEACH/JOB CODE để thực hành từng tay máy. Mô hình EDU-6R và các thiết bị là đối tượng mô phỏng; tài liệu thí nghiệm được dùng làm cơ sở tham chiếu về thuật ngữ, thao tác và quy trình.
+
+## Cấu hình và chức năng các phân hệ
+
+| Phân hệ | Chức năng chính |
+|---|---|
+| **Động học và chuyển động** | Mô hình DH, động học thuận/ngược, chuyển động MOVJ/MOVL, kiểm tra giới hạn khớp và tốc độ TCP. |
+| **Điều phối dây chuyền** | Lập lịch song song cho ba robot, quản lý trạng thái pin và đồng bộ các làn băng tải–đồ gá–robot bằng tín hiệu liên động. |
+| **Thiết bị và I/O** | Mô phỏng cảm biến, băng tải, cơ cấu loại pin, đầu kẹp, đồ gá, bộ cấp bu lông, trục vặn và thùng thành phẩm. |
+| **Teach Pendant và JOB** | Jog theo hệ tọa độ, dạy/lưu điểm riêng cho từng robot, soạn và CHECK chương trình, chạy thử từng bước hoặc chạy JOB. |
+| **Giám sát và kiểm tra vận hành** | Hiển thị cảnh 3D, góc khớp/TCP, trạng thái I/O, tiến trình các làn, cảnh báo và kiểm tra va chạm trước khi thực thi. |
 
 ## Chạy nhanh
 
@@ -95,7 +107,7 @@ flowchart LR
 
 Xem [hướng dẫn Teach Pendant](docs/TEACH-PENDANT.md) và [hướng dẫn đầy đủ, phần 8–13](docs/HUONG-DAN-HE-THONG.md).
 
-## Cấu trúc code
+## Cấu trúc tổ chức phần mềm
 
 ```text
 BTL-ROBOTIC-261/
@@ -123,37 +135,6 @@ BTL-ROBOTIC-261/
 ├── tools/                    Launcher, dev, validator, smoke HTTP
 └── docs/                     Hướng dẫn, sơ đồ và bằng chứng kiểm chứng
 ```
-
-### Tìm đúng file để chỉnh sửa
-
-| Muốn xem hoặc sửa | Bắt đầu tại |
-|---|---|
-| Khung giao diện, các chế độ và bàn phím pendant | [Factory.jsx](frontend/src/Factory.jsx) |
-| Cảnh dây chuyền ba robot | [BatteryLineScene.jsx](frontend/src/BatteryLineScene.jsx) |
-| Mô hình cơ khí robot | [IndustrialRobot.js](frontend/src/IndustrialRobot.js) |
-| Jog, nhập tọa độ, dạy và lưu điểm | [ManualTeach.jsx](frontend/src/ManualTeach.jsx) |
-| JOB editor | [RobotCode.jsx](frontend/src/RobotCode.jsx) |
-| Gợi ý khi rê chuột | [ControlHelp.jsx](frontend/src/ControlHelp.jsx) |
-| Màu sắc và bố cục | [factory.css](frontend/src/factory.css), [styles.css](frontend/src/styles.css) |
-| Kết nối frontend ↔ Python | [api.js](frontend/src/api.js), [app.py](app.py) |
-| Chu trình, quyền sở hữu pin và liên động | [battery_line.py](robotics/cell/battery_line.py), [line_schedule.py](robotics/cell/line_schedule.py) |
-| FK/IK, giới hạn chuyển động | [kinematics.py](robotics/core/kinematics.py), [limits.py](robotics/core/limits.py) |
-| DH và thông số thiết bị | [robot.json](config/robot.json), [battery_line.json](config/battery_line.json) |
-
-### Luồng dữ liệu
-
-```mermaid
-flowchart LR
-    U["Thao tác người dùng"] --> FE["React / HMI / Pendant"]
-    FE --> API["api.js → HTTP API"]
-    API --> BE["Python: BatteryLine / Pendant / JOB"]
-    CF["config + JOB + điểm dạy"] --> BE
-    BE --> SN["Snapshot JSON"]
-    SN --> FE
-    FE --> SC["Three.js / Bảng trạng thái"]
-```
-
-Đọc thêm [bản đồ repository và đối chiếu kiến trúc](docs/REPOSITORY-GUIDE.md). `Factory.jsx` đang dùng **BatteryLineScene.jsx**; file `FactoryScene.jsx` riêng là cảnh trạm cũ.
 
 ## Phát triển & kiểm thử
 
@@ -185,13 +166,12 @@ Khi sửa giao diện, sửa trong **frontend/src/** rồi build; `dist/` là đ
 
 | Tài liệu | Nội dung |
 |---|---|
+| **[Tài liệu thí nghiệm Kỹ thuật robot](docs/project-references/All_TN-Robot.pdf)** | **Tài liệu tham chiếu chính** — Bộ môn Điều khiển Tự Động, Trường ĐHBK TP.HCM, 08/2023. Cơ sở đối chiếu về vận hành robot công nghiệp, Teach Pendant, hệ tọa độ, lập trình JOB và phối hợp robot với Machine Controller qua I/O. |
 | [Bắt đầu đọc từ đây](docs/README.md) | Chọn tài liệu theo mục đích sử dụng |
 | [Hướng dẫn hệ thống](docs/HUONG-DAN-HE-THONG.md) | Vận hành, I/O, TEACH, JOB và xử lý sự cố |
 | [Teach Pendant](docs/TEACH-PENDANT.md) | Các phím, chế độ, tốc độ, OT#1 và Machine Controller |
 | [Hình học & tọa độ](docs/GEOMETRY-AND-COORDINATES.md) | DH, hệ quy chiếu và hình học mô hình |
 | [Cấu trúc repository](docs/REPOSITORY-GUIDE.md) | Vai trò từng module, lựa chọn file và repo tham khảo |
-| [Kiểm tra bản GitHub](docs/GITHUB-VALIDATION.md) | Những gì thực sự đã chạy/đạt, kèm phạm vi |
-| [Báo cáo kiểm chứng hệ thống](docs/VALIDATION.md) | Chứng nhận lịch, tốc độ, takt và giới hạn mô phỏng |
 
 <details>
 <summary><b>Cập nhật giao diện mới nhất</b></summary>
@@ -203,4 +183,4 @@ Khi sửa giao diện, sửa trong **frontend/src/** rồi build; `dist/` là đ
 
 </details>
 
-> **Phạm vi:** mô phỏng học tập về hình học, động học và liên động. Kết quả cảm biến/lực siết NG là đầu vào mô phỏng. Không có lực kẹp, tải trọng, mô-men siết, PLC hay mạch an toàn thật. PDF/video và tài liệu xuất sẵn không thuộc bộ mã nguồn chọn lọc này.
+> **Phạm vi:** mô phỏng học tập về hình học, động học và liên động. Kết quả cảm biến/lực siết NG là đầu vào mô phỏng. Không có lực kẹp, tải trọng, mô-men siết, PLC hay mạch an toàn thật. Tài liệu thí nghiệm gốc được đính kèm để tham chiếu; video và các tài liệu xuất sẵn khác không thuộc bộ mã nguồn chọn lọc này.

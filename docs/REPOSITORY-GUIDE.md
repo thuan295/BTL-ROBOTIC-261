@@ -53,27 +53,24 @@ File `battery_line_routes.json` chiếm phần lớn dung lượng repository. F
 
 Luồng dữ liệu: thao tác React → `api.js` → `app.py` → `BatteryLine`/Pendant/JOB → snapshot JSON → React và cảnh Three.js. Động học và liên động chạy bằng Python; cảnh 3D thể hiện trạng thái từ backend. Các tấm hàng rào vàng và cửa vàng đã được bỏ khỏi lớp hiển thị; hình học va chạm và tín hiệu liên động phía Python vẫn được giữ.
 
-## Khảo sát repo tham khảo
+## Khảo sát cách tổ chức repository tham khảo
 
-Nguồn khảo sát: [Web3D_4Robot_RotaryCell](https://github.com/phamvietqn0810/Web3D_4Robot_RotaryCell), đọc cây thư mục, README, `index.html`, phần đầu `js/main.js` và `css/layout.css` ngày 05/12/2026. Đây là khảo sát mã nguồn, chưa chạy hoặc kiểm chứng giao diện repo tham khảo trong trình duyệt.
+Đối chiếu README và cây thư mục của hai repository ngày 05/12/2026. Khảo sát tập trung vào cách giới thiệu, phân nhóm chức năng, trình bày cấu trúc và hướng dẫn vận hành; không phải kiểm chứng các tính năng của hai ứng dụng trong trình duyệt.
 
-| Nội dung | Repo tham khảo | BTL Robot hiện tại |
+| Repository | Cách tổ chức quan sát được | Cách áp dụng vào phần tài liệu BTL ROBOTIC 261 |
 |---|---|---|
-| Công nghệ frontend | JavaScript ES modules + Three.js, CDN/importmap, không build | React + Three.js, Vite, thư viện được đóng gói vào dist |
-| Cấu trúc | `js/scene`, `js/robots`, `js/kinematics`, `js/control`, `js/ui`, `js/utils`, `css` | `frontend/src` tách component/cảnh/API; Python chia `core`, `cell`, `pendant`, `inform` |
-| Khung giao diện | Header, viewport 3D, SCADA bên phải có thể thu gọn, status bar; pendant nổi | Khung HMI/pendant và cảnh 3D trong `Factory.jsx`, bảng dây chuyền trong `LinePanel.jsx` |
-| Điều khiển và động học | Các module JavaScript trong trình duyệt | Backend Python qua API theo phiên |
-| Cách chạy | Máy chủ file tĩnh hoặc Live Server | Máy chủ Python của ứng dụng, hoặc Python + Vite khi phát triển |
+| [KTROBOHK261](https://github.com/lequocthanh-tech/KTROBOHK261) | Mở đầu bằng mô tả ứng dụng và vai trò ba robot, tiếp theo là phân hệ kỹ thuật, cây thư mục, khởi chạy và kịch bản vận hành. Module JavaScript được chia theo `kinematics`, `robots`, `hardware`, `hmi-scada`, `physics`, `vision`, `scene` và các nhóm chức năng khác. | Bổ sung phần giới thiệu tổng quan, mô tả lần lượt R3/R1/R2, gom chức năng theo phân hệ rồi mới trình bày vận hành và tổ chức phần mềm. |
+| [Web3D_4Robot_RotaryCell](https://github.com/phamvietqn0810/Web3D_4Robot_RotaryCell) | README đi từ tóm tắt dây chuyền tới khởi chạy, vận hành, giao diện, TEACH, cấu trúc thư mục và xử lý sự cố. Mã chia `js/control`, `js/kinematics`, `js/robots`, `js/scene`, `js/ui`, `js/utils`, `js/vision`; CSS được tách theo vai trò. | Giữ sơ đồ trình tự và luồng TEACH; trình bày hướng dẫn theo từng tác vụ, giải thích trách nhiệm các thư mục trong cây cấu trúc. |
 
-Áp dụng ở bản tải lên này: tách rõ mã nguồn, cấu hình, kiểm thử, công cụ và tài liệu; nêu điểm vào và trách nhiệm từng phần; giữ launcher và README để người khác clone rồi chạy. Không sao chép mã, thông số robot hoặc nghiệp vụ bốn robot/mâm xoay sang dây chuyền ba robot. Không chuyển toàn bộ backend Python thành JavaScript hay thay bố cục giao diện trong đợt đưa mã lên GitHub này.
+BTL ROBOTIC 261 giữ kiến trúc React/Three.js kết hợp API Python và cấu hình EDU-6R. Những thông số, thương hiệu robot, 60 FPS, thị giác máy, PLC hoặc giao tiếp mạng được mô tả trong repo tham khảo không được đưa vào README như tính năng của BTL ROBOTIC 261. Phần mô tả dự án được đối chiếu với hướng dẫn và mã hiện tại; tài liệu thí nghiệm gốc là nguồn tham chiếu chính về thuật ngữ và quy trình.
 
 ## File không tải lên
 
 - `frontend/node_modules`, `__pycache__`, `.venv`, log, `.dev`, cấu hình IDE/agent riêng của máy.
-- PDF bài thí nghiệm, video phòng thí nghiệm, Word xuất sẵn và ảnh tài liệu cũ.
+- PDF bổ trợ, video phòng thí nghiệm, Word xuất sẵn và ảnh tài liệu cũ. Riêng `docs/project-references/All_TN-Robot.pdf` được đính kèm làm tài liệu tham chiếu chính.
 - `config/cell_routes.json`: cache trạm hai robot cũ không còn khớp chữ ký mã nguồn hiện tại (kiểm tra `cell_plan.compiled` cho 4/6/8 bu lông đều không dùng được cache). Mã nguồn trạm cũ vẫn giữ; nếu chạy chế độ/test liên quan, phần mềm phải tự tính lại tuyến. Cache dây chuyền ba robot hiện tại được giữ và đã qua smoke HTTP.
 - Các công cụ xuất/chụp tài liệu cũ; giữ `tools/build_detailed_manual.py` dùng Markdown hiện tại (cần `python-docx` nếu muốn xuất Word).
-- Các nguồn tham chiếu dạng văn bản trong `docs/project-references` chỉ phục vụ đối chiếu; không phải bộ test độc lập. PDF/video cần được cung cấp riêng khi cần tra cứu. Manifest là thông tin bản đầy đủ, không khẳng định các file nhị phân đó có trong repository.
+- Các nguồn tham chiếu dạng văn bản trong `docs/project-references` chỉ phục vụ đối chiếu; không phải bộ test độc lập. PDF bổ trợ/video cần được cung cấp riêng khi cần tra cứu; tài liệu chính `All_TN-Robot.pdf` đã có trong repository. Manifest là thông tin bản đầy đủ, không khẳng định các file nhị phân đó có trong repository.
 
 ## Chạy sau khi clone
 
