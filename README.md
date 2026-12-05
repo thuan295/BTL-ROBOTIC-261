@@ -13,11 +13,11 @@
 
 </div>
 
-# BTL ROBOTIC 261 — Hệ thống mô phỏng 3D dây chuyền xử lý pin đa robot
+# BTL ROBOTIC 261 — Hệ thống dây truyền xử lý pin xe điện.
 
 ## Giới thiệu tổng quan
 
-**BTL ROBOTIC 261** là hệ thống mô phỏng ba chiều trên nền tảng web, tái hiện quá trình **cấp pin, định vị và kẹp chặt, lắp–siết bu lông, phân loại và xếp thành phẩm** trong một dây chuyền tự động. Mô hình tích hợp ba tay máy nối tiếp **EDU-6R, mỗi tay máy có 6 bậc tự do**, phối hợp đồng thời theo lịch chuyển động và tín hiệu liên động:
+ Là hệ thống ba chiều trên nền tảng web, tái hiện quá trình **cấp pin, định vị và kẹp chặt, lắp–siết bu lông, phân loại và xếp thành phẩm** trong một dây chuyền tự động. Mô hình tích hợp ba tay máy nối tiếp **EDU-6R, mỗi tay máy có 6 bậc tự do**, phối hợp đồng thời theo lịch chuyển động và tín hiệu liên động:
 
 1. **Robot cấp phôi R3 — đầu công tác dạng kẹp:** gắp pin đã dừng tại cảm biến cuối băng tải, di chuyển qua các vị trí trung gian và đặt pin vào đồ gá định vị 3-2-1. Pin không đạt kết quả kiểm tra được cơ cấu đẩy loại đưa sang thùng lỗi.
 2. **Robot lắp ráp R1 — đầu công tác vặn bu lông:** được gá ngược bên dưới đồ gá, thực hiện tiếp cận, lắp và siết các vị trí bu lông khi pin đã được định vị và kẹp chặt; hỗ trợ cấu hình 4, 6 hoặc 8 bu lông.
@@ -166,7 +166,7 @@ Khi sửa giao diện, sửa trong **frontend/src/** rồi build; `dist/` là đ
 
 | Tài liệu | Nội dung |
 |---|---|
-| **[Tài liệu thí nghiệm Kỹ thuật robot](docs/project-references/All_TN-Robot.pdf)** | **Tài liệu tham chiếu chính** — Bộ môn Điều khiển Tự Động, Trường ĐHBK TP.HCM, 08/2023. Cơ sở đối chiếu về vận hành robot công nghiệp, Teach Pendant, hệ tọa độ, lập trình JOB và phối hợp robot với Machine Controller qua I/O. |
+| **[Tài liệu thí nghiệm Kỹ thuật robot](docs/project-references/All_TN-Robot.pdf)** | **Tài liệu tham chiếu chính**  Cơ sở đối chiếu về vận hành robot công nghiệp, Teach Pendant, hệ tọa độ, lập trình JOB và phối hợp robot với Machine Controller qua I/O. |
 | [Bắt đầu đọc từ đây](docs/README.md) | Chọn tài liệu theo mục đích sử dụng |
 | [Hướng dẫn hệ thống](docs/HUONG-DAN-HE-THONG.md) | Vận hành, I/O, TEACH, JOB và xử lý sự cố |
 | [Teach Pendant](docs/TEACH-PENDANT.md) | Các phím, chế độ, tốc độ, OT#1 và Machine Controller |
