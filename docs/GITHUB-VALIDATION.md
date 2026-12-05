@@ -1,5 +1,22 @@
 # Kiểm tra bản chọn lọc đưa lên GitHub
 
+## Cập nhật BTL ROBOTIC 261 — giao diện và tài liệu
+
+Kiểm tra lại ngày 05/12/2026 trên source cập nhật: gợi ý cạnh nút tự ẩn sau 2 giây, LCD cao hơn, chữ nhập rõ hơn và bản frontend build tương ứng.
+
+| Kiểm tra lại lần cập nhật | Kết quả |
+|---|---|
+| `npm test` | 18/18 đạt |
+| `npm run build` | Đạt; cảnh báo chunk Three.js > 500 kB |
+| `python -B tools/smoke_battery_line_http.py` | PASS: session, CHECK, servo/START, loại pin lỗi, R3/MC/OT#1, phục vụ frontend |
+| So nội dung backend với commit đã có | Toàn bộ `robotics/**/*.py` giữ nguyên byte; nhóm 35 test backend bên dưới là kết quả của lần trước, không phải lần chạy lại này |
+| README, chỉ mục tài liệu, hướng dẫn cấu trúc | Không có liên kết file cục bộ bị thiếu |
+| Banner `docs/assets/overview.svg` | XML hợp lệ; sơ đồ minh họa, không phải ảnh chụp chương trình |
+
+Đã đổi tên repository từ `app_test` thành `BTL-ROBOTIC-261`, giữ nguyên ID và lịch sử Git. Luồng xử lý robot và cache dây chuyền không thay đổi trong lần cập nhật giao diện/tài liệu này. Không ghi nhận kiểm chứng tương tác trình duyệt mới trong lần cập nhật này.
+
+## Bằng chứng lần đưa mã lên ban đầu
+
 Ngày 05/12/2026. Thực hiện trên checkout `app_test` được sao chép có chọn lọc từ `BTL Robot final`, không sửa thư mục nguồn gốc trong lần chuẩn bị GitHub.
 
 | Phạm vi | Lệnh/cách kiểm tra | Kết quả |

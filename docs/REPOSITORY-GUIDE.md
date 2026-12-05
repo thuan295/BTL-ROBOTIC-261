@@ -1,11 +1,11 @@
 # Cấu trúc repository và frontend
 
-Bản chọn lọc từ `BTL Robot final`, ngày 05/12/2026, phiên bản 4.3.0. Thư mục nguồn gốc được giữ nguyên; việc chuẩn bị GitHub thực hiện trong checkout `app_test` riêng.
+Bản chọn lọc từ `BTL Robot final`, ngày 05/12/2026, phiên bản 4.3.0. Thư mục nguồn gốc được giữ nguyên; việc chuẩn bị GitHub thực hiện trong checkout Git riêng.
 
 ## Thành phần được đưa lên
 
 ```text
-app_test/
+BTL-ROBOTIC-261/
 ├── app.py                       # HTTP API theo phiên + phục vụ frontend đã build
 ├── CHAY_WEBSITE.cmd              # Khởi chạy bản dùng thông thường
 ├── CHAY_TEST.cmd                 # Chế độ phát triển: Python + Vite
@@ -30,7 +30,7 @@ app_test/
 ├── robot_programs/              # JOB .jbi mẫu
 ├── tests/                       # Kiểm thử Python của BTL Robot
 ├── tools/                       # Khởi chạy, dev, validator, smoke HTTP, dựng Word hiện tại
-└── docs/                        # Hướng dẫn, bằng chứng kiểm chứng, nguồn tham chiếu văn bản
+└── docs/                        # Bắt đầu từ docs/README.md; banner/sơ đồ trong assets/
 ```
 
 File `battery_line_routes.json` chiếm phần lớn dung lượng repository. File này được giữ để CHECK dây chuyền ba robot dùng lại lịch đã thẩm định, tránh tính lại va chạm tốn thời gian. Không sửa các số liệu trong cache để ép CHECK đạt. Chứng nhận phụ thuộc mã nguồn/cấu hình; thay đổi liên quan phải kiểm chứng lại. `.gitattributes` giữ nguyên byte của mã `robotics/` vì chữ ký lịch băm trực tiếp nội dung Python, bao gồm kiểu xuống dòng.

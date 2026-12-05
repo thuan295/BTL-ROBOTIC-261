@@ -1,130 +1,206 @@
-# Dây chuyền robot xử lý pin 
+<div align="center">
 
-Mô phỏng học tập một dây chuyền xử lý bộ pin với ba robot 6 bậc EDU-6R chạy song song:
+![BTL ROBOTIC 261 — Dây chuyền robot xử lý pin](docs/assets/overview.svg)
 
-1. Băng tải đưa pin qua cảm biến kiểm tra.
-2. Pin dừng trước chặn cuối băng nhờ cảm biến quang điểm dừng (IN#1).
-3. R3 gắp pin đặt vào đồ gá 3-2-1 có xi lanh kẹp.
-4. R1, gá ngược dưới đồ gá, lắp và siết bu lông bằng tô vít cấp bu lông tự động.
-5. R2 gắp thành phẩm xếp chồng vào thùng.
+**Mô phỏng dây chuyền xử lý pin với ba robot 6 bậc tự do chạy song song.**
 
-Pin lỗi bị cơ cấu đẩy loại vào thùng lỗi. Hướng dẫn đầy đủ: [docs/HUONG-DAN-HE-THONG.md](docs/HUONG-DAN-HE-THONG.md). Thao tác tay dạy: [docs/TEACH-PENDANT.md](docs/TEACH-PENDANT.md). Kết quả kiểm chứng: [docs/VALIDATION.md](docs/VALIDATION.md).
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-3D-222222?logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
 
+[Chạy nhanh](#chạy-nhanh) · [Quy trình](#quy-trình-dây-chuyền) · [TEACH & lưu điểm](#teach--lưu-điểm) · [Cấu trúc code](#cấu-trúc-code) · [Tài liệu](docs/README.md)
 
+</div>
 
-## Khởi chạy
+## Hệ thống làm gì?
 
-Nhấp đúp **CHAY_WEBSITE.cmd** và giữ cửa sổ Python mở. Địa chỉ mặc định là http://127.0.0.1:8765/; nếu cổng bận, bộ khởi chạy chọn cổng khác trong khoảng 8765–8784.
+Pin đi qua cảm biến kiểm tra, được đưa vào đồ gá, lắp và siết bu lông rồi xếp vào thùng thành phẩm. Ba robot phối hợp bằng lịch song song và token liên động; pin lỗi được đẩy sang thùng loại.
 
-Có thể chạy `python tools/launch.py` thay cho file .cmd. Backend chỉ cần Python 3.11+ (thư viện chuẩn); `frontend/dist` là bản build sẵn.
+| Robot | Công việc | Điểm cần quan sát |
+|:---:|---|---|
+| **R3** | Gắp pin từ cuối băng tải, cấp vào đồ gá | Cảm biến IN#1, đầu kẹp và vùng đồ gá |
+| **R1** | Lắp và siết bu lông từ phía dưới đồ gá | Kẹp đồ gá, bộ cấp bu lông, trục vặn |
+| **R2** | Gắp pin đã hoàn tất, xếp vào thùng | Đồ gá đã mở, R3 rời vùng, vị trí xếp thùng |
 
-Sau khi cập nhật lên 4.3.0, đóng Python cũ rồi chạy lại. Giao diện 4.3.0 từ chối backend cũ.
+Có hai cách sử dụng: **AUTO dây chuyền** để theo dõi toàn bộ quy trình, và **TEACH / JOB CODE** để điều khiển, dạy điểm, viết chương trình cho từng robot.
 
-## Chạy dây chuyền
+## Chạy nhanh
 
-1. **PLAY → SETUP**: chọn 4/6/8 bu lông.
-2. **DATA → Khôi phục cảnh** (nếu đã chạy).
-3. Chọn kết quả cảm biến kiểm tra cho pin kế tiếp.
-4. **CHECK IK + VA CHẠM**.
-5. **SERVO READY → START**.
+**Cần:** Python 3.11+ và trình duyệt có WebGL. Bản frontend đã build được giữ trong repo; chỉ sử dụng mô phỏng thì không cần cài Node.js.
 
-SEQUENCE MONITOR (menu JOB) hiện năm làn CONV/R3/FIX/R1/R2 và tín hiệu mỗi làn đang chờ. Bảng dưới cảnh 3D hiện takt, năng suất, các nút cửa an toàn, màn sáng, đổi thùng và mô phỏng lực siết NG.
-
-| Lệnh | Tác dụng |
-|---|---|
-| HOLD | Đóng băng mọi làn; START tiếp tục |
-| FWD | Chạy tới ranh giới đoạn kế tiếp của bất kỳ làn nào rồi HOLD |
-| STOP | Kết thúc chu trình, giữ phôi; chạy lại cần Khôi phục cảnh + CHECK |
-| E-STOP | Servo OFF cả ba robot, trục vặn dừng; RESET không tự bật Servo |
-| Mở cửa / che màn sáng | Dừng bảo vệ W04; đóng lại, XÁC NHẬN AN TOÀN rồi START |
-
-Cảnh báo:
-
-| Mã | Ý nghĩa |
-|---|---|
-| W01 | Pin lỗi, bị loại |
-| W02 | Lực siết NG → HOLD, START để siết lại |
-| W03 | Thùng đầy, R2 chờ đổi thùng |
-| W04 | Dừng bảo vệ |
-| W05 | TEACH/CODE: không mở kẹp vì pin chưa nằm trên chỗ đỡ |
-
-
-### Tốc độ
-
-- Giới hạn khớp lấy theo All_TN-Robot.pdf tr.4, Bảng 1: S/L 315 °/s, U 420 °/s, R/B/T 600 °/s.
-- Thêm giới hạn TCP:
-  - MOVL tối đa 1000 mm/s;
-  - MOVJ ≤ 2000 mm/s;
-  - TEACH ≤ 250 mm/s.
-- Gia tốc là giả định vì Bảng 1 không có, và được ghi rõ trong `config/robot.json`.
-- Hồ sơ thời gian được chứng nhận, kể cả khi đổi SPEED giữa chừng.
-
-### Song song
-
-- Ba robot chạy đồng thời, liên động bằng token: pin tại điểm dừng, R3 nhấc pin, đồ gá trống, đã kẹp, siết xong, đã mở kẹp, R3 rời vùng.
-- CHECK chứng nhận mọi cặp đoạn có thể chạy cùng lúc không va chạm, với mọi SPEED/HOLD (`robotics/cell/concurrency.py`).
-
-### Thiết bị mới
-
-- Cảm biến quang điểm dừng và chặn cuối băng.
-- Đồ gá định vị 3-2-1 với hai xi lanh kẹp có cảm biến hành trình.
-- Đóng/mở kẹp robot có thời gian.
-- Bộ cấp bu lông và trục vặn tiến theo bước ren.
-- Thùng thành phẩm xếp 3 lớp, có đổi thùng.
-- Hàng rào, cửa an toàn và màn sáng.
-- Bảng I/O IN#1–8 dẫn TN tr.21/26.
-- Thông số thiết bị trong `config/battery_line.json`.
-
-### Sửa logic vật lý
-
-- Bu lông chỉ lắp/siết một lượt; bản cũ tháo rồi lắp lại.
-- Pin dừng ở cảm biến thay vì chồi ra khỏi đầu băng.
-- Thanh băng chạy đúng tốc độ pin.
-- Thành phẩm được giữ trong thùng.
-
-### Teach Pendant
-
-| Sửa | Đối chiếu |
-|---|---|
-| FAST/SLOW có 4 mức INCH/LOW/MED/HIGH | TN tr.6 |
-| TEST/FWD/BWD chạy min(tốc độ lập trình, mức tay), không nhân hai hệ số | TN tr.7 |
-| Jog không phụ thuộc tần suất poll | |
-| TIMER/NOP không còn bị coi là MOVJ | |
-| MOVL V vượt giới hạn báo lỗi rõ | |
-| CHECK liệt kê mọi lỗi kèm số dòng | |
-| INSERT bị chặn sau END; ghi tư thế hiện tại bằng `P*` | TN tr.14–15 |
-| Rời cửa sổ không HOLD dây chuyền PLAY | |
-| TEACH cả R3; OT#1 đóng/mở kẹp R2/R3 với dung sai gắp/thả | Hướng dẫn TN tr.3, tr.6, tr.10–11 |
-| Bảng MACHINE CONTROLLER: băng tải START/STOP tới IN#1, kẹp/mở đồ gá khi TEACH/CODE | TN tr.26 |
-| STOP/E-STOP xóa con trỏ FWD/BWD | |
-
-### Takt đo trong mô phỏng (SPEED 100%)
-
-| Bu lông | Takt | Năng suất |
-|---|---|---|
-| 4 | 23.9 s | 151 pin/giờ |
-| 6 | 27.6 s | 131 pin/giờ |
-| 8 | 31.4 s | 115 pin/giờ |
-
-Bản 4.2 chạy tuần tự một chu kỳ 6 bu lông mất 177.8 s. Số liệu từ `tools/validate_battery_line.py`, mô phỏng, không phải đo trên robot thật.
-
-## Kiểm tra
-
-```text
-python -B -m unittest discover -s tests -v
-python -B tools/validate_battery_line.py      # CHECK đầy đủ + 4 sản phẩm liên tục, ghi lịch đã thẩm định
-python tools/smoke_battery_line_http.py
-cd frontend && npm test && npm run build
-python tools/build_detailed_manual.py         # tùy chọn: cần cài python-docx, dựng Word từ Markdown
+```bash
+git clone https://github.com/thuan295/BTL-ROBOTIC-261.git
+cd BTL-ROBOTIC-261
+python tools/launch.py
 ```
 
-Lịch song song đã thẩm định nằm trong `config/battery_line_routes.json`. Khóa của lịch gồm chữ ký mã nguồn, DH, giới hạn tốc độ và thông số thiết bị. Sửa một trong các thứ đó thì chạy lại validator; không tắt kiểm tra va chạm.
+Trên Windows có thể nhấp đúp **[CHAY_WEBSITE.cmd](CHAY_WEBSITE.cmd)**. Giữ cửa sổ Python mở. Địa chỉ mặc định là `http://127.0.0.1:8765/`; nếu bận, launcher chọn cổng khác trong 8765–8784.
 
-## Giới hạn
+> Khi cập nhật source: đóng Python cũ, chạy lại launcher rồi nhấn **Ctrl + F5**. Website cần API Python; GitHub Pages hoặc máy chủ file tĩnh không thay thế backend.
 
-Đây là mô phỏng hình học, động học và liên động. Hệ thống không có:
-- lực kẹp, mô-men siết thật hay tải trọng;
-- PLC hay mạch an toàn thật;
-- hiệu chuẩn robot thật.
+## Quy trình dây chuyền
 
-Kết quả cảm biến kiểm tra và lực siết NG là đầu vào mô phỏng do người dùng chọn. EDU-6R không phải MotoMINI: chỉ tốc độ khớp được lấy từ Bảng 1; DH, Work Home và TCP giữ theo `config/robot.json`. Lịch sử phiên bản trước nằm ở [docs/archive/README-v4.2.md](docs/archive/README-v4.2.md).
+```mermaid
+flowchart LR
+    A["Băng tải vào"] --> B{"Kiểm tra pin"}
+    B -->|Lỗi| N["Đẩy loại → thùng lỗi"]
+    B -->|Đạt| C["IN#1: pin tại điểm dừng"]
+    C --> D["R3: gắp và cấp pin"]
+    D --> E["Đồ gá kẹp"]
+    E --> F["R1: lắp và siết bu lông"]
+    F --> G["Đồ gá mở"]
+    G --> H["R2: gắp thành phẩm"]
+    H --> I["Xếp thùng"]
+    style D fill:#fff0d3,stroke:#c48e27,color:#382500
+    style F fill:#dfefff,stroke:#3982b9,color:#102c48
+    style H fill:#d9f5ee,stroke:#269986,color:#123e34
+```
+
+*Sơ đồ thể hiện đường đi của pin. Trong thực thi, các robot có thể làm việc đồng thời với các pin khác nhau theo liên động.*
+
+1. Chọn **PLAY / AUTO**, vào **SETUP** chọn 4, 6 hoặc 8 bu lông.
+2. Vào **DATA → Khôi phục cảnh mô phỏng** nếu đã chạy hoặc đã TEACH.
+3. Chọn kết quả kiểm tra cho pin kế tiếp: **Đạt / Lỗi**.
+4. Nhấn **CHECK IK + VA CHẠM** và chờ kiểm tra hoàn tất.
+5. Nhấn **SERVO READY → chọn SPEED → START**.
+6. Theo dõi **JOB / SEQUENCE MONITOR**, I/O, số pin và takt trong bảng dây chuyền.
+
+| Điều khiển | Hành vi |
+|---|---|
+| **HOLD → START** | Tạm dừng và tiếp tục từ tiến độ đang giữ |
+| **FWD** | AUTO chạy tới ranh giới đoạn kế tiếp rồi HOLD |
+| **STOP** | Kết thúc lượt chạy, giữ phôi; khôi phục cảnh và CHECK trước khi chạy lại AUTO |
+| **E-STOP** | Dừng khẩn, Servo OFF; RESET không tự bật Servo |
+| **Cửa / màn sáng** | Dừng bảo vệ W04; khôi phục điều kiện, xác nhận an toàn rồi START |
+
+## TEACH & lưu điểm
+
+```mermaid
+flowchart LR
+    T["Chọn TEACH + R1/R2/R3"] --> R["READY + giữ ENABLE"]
+    R --> J["Jog tới tư thế"]
+    J --> P["Đặt tên → TEACH vị trí hiện tại"]
+    P --> C["EDIT/CODE: gọi Pxxx trong JOB"]
+    C --> K["Lưu .jbi → CHECK"]
+    K --> V["Thử FWD / TEST START"]
+    V --> S["PLAY → READY → START"]
+```
+
+- Mỗi robot có bộ điểm **P000–P019** riêng. `P000` của R1 khác `P000` của R2/R3.
+- Giữ **Space/ENABLE** để jog sau READY; nhả ENABLE thì chuyển động dừng và Servo tắt.
+- Điểm lưu trong **trình duyệt**, JOB `.jbi` lưu trong **robot_programs/**. Chuyển máy cần bảo quản cả hai; file JOB không chứa đủ dữ liệu điểm.
+- TEST START trong TEACH cần **READY + ENABLE + INTER LOCK + giữ TEST START**.
+- AUTO dùng lịch dây chuyền đã lập sẵn. Điểm tự dạy được gọi trong JOB riêng, không tự thay thế lịch AUTO.
+
+Xem [hướng dẫn Teach Pendant](docs/TEACH-PENDANT.md) và [hướng dẫn đầy đủ, phần 8–13](docs/HUONG-DAN-HE-THONG.md).
+
+## Cấu trúc code
+
+```text
+BTL-ROBOTIC-261/
+│
+├── app.py                    ← API Python + phục vụ giao diện đã build
+├── CHAY_WEBSITE.cmd           ← Mở hệ thống trên Windows
+├── CHAY_TEST.cmd              ← Chế độ phát triển Python + Vite
+│
+├── frontend/                 GIAO DIỆN
+│   ├── src/                  React, cảnh Three.js, tay dạy, CSS
+│   ├── public/               Tài nguyên tĩnh
+│   ├── test/                 Kiểm thử frontend
+│   ├── dist/                 Bản build để chạy ngay
+│   └── package-lock.json     Phiên bản thư viện đã khóa
+│
+├── robotics/                 ĐIỀU KHIỂN & MÔ PHỎNG
+│   ├── core/                 FK/IK, hệ tọa độ, giới hạn, timing
+│   ├── cell/                 Dây chuyền, thiết bị, lịch và va chạm
+│   ├── pendant/              Logic tay dạy
+│   └── inform/               Đọc, CHECK và chạy JOB
+│
+├── config/                   DH, tốc độ, thiết bị và lịch đã thẩm định
+├── robot_programs/           JOB .jbi mẫu và JOB người dùng lưu
+├── tests/                    Kiểm thử Python
+├── tools/                    Launcher, dev, validator, smoke HTTP
+└── docs/                     Hướng dẫn, sơ đồ và bằng chứng kiểm chứng
+```
+
+### Tìm đúng file để chỉnh sửa
+
+| Muốn xem hoặc sửa | Bắt đầu tại |
+|---|---|
+| Khung giao diện, các chế độ và bàn phím pendant | [Factory.jsx](frontend/src/Factory.jsx) |
+| Cảnh dây chuyền ba robot | [BatteryLineScene.jsx](frontend/src/BatteryLineScene.jsx) |
+| Mô hình cơ khí robot | [IndustrialRobot.js](frontend/src/IndustrialRobot.js) |
+| Jog, nhập tọa độ, dạy và lưu điểm | [ManualTeach.jsx](frontend/src/ManualTeach.jsx) |
+| JOB editor | [RobotCode.jsx](frontend/src/RobotCode.jsx) |
+| Gợi ý khi rê chuột | [ControlHelp.jsx](frontend/src/ControlHelp.jsx) |
+| Màu sắc và bố cục | [factory.css](frontend/src/factory.css), [styles.css](frontend/src/styles.css) |
+| Kết nối frontend ↔ Python | [api.js](frontend/src/api.js), [app.py](app.py) |
+| Chu trình, quyền sở hữu pin và liên động | [battery_line.py](robotics/cell/battery_line.py), [line_schedule.py](robotics/cell/line_schedule.py) |
+| FK/IK, giới hạn chuyển động | [kinematics.py](robotics/core/kinematics.py), [limits.py](robotics/core/limits.py) |
+| DH và thông số thiết bị | [robot.json](config/robot.json), [battery_line.json](config/battery_line.json) |
+
+### Luồng dữ liệu
+
+```mermaid
+flowchart LR
+    U["Thao tác người dùng"] --> FE["React / HMI / Pendant"]
+    FE --> API["api.js → HTTP API"]
+    API --> BE["Python: BatteryLine / Pendant / JOB"]
+    CF["config + JOB + điểm dạy"] --> BE
+    BE --> SN["Snapshot JSON"]
+    SN --> FE
+    FE --> SC["Three.js / Bảng trạng thái"]
+```
+
+Đọc thêm [bản đồ repository và đối chiếu kiến trúc](docs/REPOSITORY-GUIDE.md). `Factory.jsx` đang dùng **BatteryLineScene.jsx**; file `FactoryScene.jsx` riêng là cảnh trạm cũ.
+
+## Phát triển & kiểm thử
+
+Để sửa frontend, cần Node.js phù hợp với Vite 7: **20.19+ hoặc 22.12+**.
+
+```bash
+cd frontend
+npm ci
+npm test
+npm run build
+```
+
+Sau đó quay lại thư mục gốc và chạy `python tools/dev.py` để dùng Vite HMR, hoặc mở `CHAY_TEST.cmd` trên Windows.
+
+```bash
+# Toàn bộ kiểm thử Python; phần trạm cũ có thể mất nhiều thời gian
+python -B -m unittest discover -s tests
+
+# HTTP API + dây chuyền + TEACH qua server cục bộ tạm
+python -B tools/smoke_battery_line_http.py
+
+# Tính lại lịch 4/6/8 bu lông, kiểm tra và ghi cache (có thể tốn vài phút)
+python -B tools/validate_battery_line.py
+```
+
+Khi sửa giao diện, sửa trong **frontend/src/** rồi build; `dist/` là đầu ra. Khi sửa DH, tốc độ hoặc logic điều khiển, cần kiểm chứng lại lịch; không sửa cache để ép CHECK đạt.
+
+## Tài liệu
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Bắt đầu đọc từ đây](docs/README.md) | Chọn tài liệu theo mục đích sử dụng |
+| [Hướng dẫn hệ thống](docs/HUONG-DAN-HE-THONG.md) | Vận hành, I/O, TEACH, JOB và xử lý sự cố |
+| [Teach Pendant](docs/TEACH-PENDANT.md) | Các phím, chế độ, tốc độ, OT#1 và Machine Controller |
+| [Hình học & tọa độ](docs/GEOMETRY-AND-COORDINATES.md) | DH, hệ quy chiếu và hình học mô hình |
+| [Cấu trúc repository](docs/REPOSITORY-GUIDE.md) | Vai trò từng module, lựa chọn file và repo tham khảo |
+| [Kiểm tra bản GitHub](docs/GITHUB-VALIDATION.md) | Những gì thực sự đã chạy/đạt, kèm phạm vi |
+| [Báo cáo kiểm chứng hệ thống](docs/VALIDATION.md) | Chứng nhận lịch, tốc độ, takt và giới hạn mô phỏng |
+
+<details>
+<summary><b>Cập nhật giao diện mới nhất</b></summary>
+
+- Bỏ các tấm hàng rào và cửa vàng trong suốt khỏi cảnh 3D; giữ logic liên động phía Python.
+- Tăng chiều cao LCD, làm rõ màu chữ và ô nhập tên điểm.
+- Gợi ý xuất hiện ngay cạnh nút đang rê chuột, tự ẩn sau 2 giây và ẩn khi nhấn/rời nút.
+- Khi sát mép màn hình, gợi ý đổi phía và không tự bật lại khi con trỏ vẫn trên cùng nút.
+
+</details>
+
+> **Phạm vi:** mô phỏng học tập về hình học, động học và liên động. Kết quả cảm biến/lực siết NG là đầu vào mô phỏng. Không có lực kẹp, tải trọng, mô-men siết, PLC hay mạch an toàn thật. PDF/video và tài liệu xuất sẵn không thuộc bộ mã nguồn chọn lọc này.

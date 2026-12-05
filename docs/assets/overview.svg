@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="420" viewBox="0 0 1280 420" role="img" aria-labelledby="title desc">
+<title id="title">BTL ROBOTIC 261 — Dây chuyền robot xử lý pin</title><desc id="desc">R3 cấp pin, R1 siết bu lông và R2 xếp thành phẩm. Mô phỏng ba robot chạy song song.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1527"/><stop offset="1" stop-color="#153d52"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8ce4e9" stroke-opacity=".045"/></pattern></defs>
+<rect width="1280" height="420" rx="24" fill="url(#bg)"/><rect width="1280" height="420" rx="24" fill="url(#grid)"/>
+<g font-family="Segoe UI,Arial,sans-serif"><rect x="48" y="34" width="8" height="26" rx="4" fill="#5de0cc"/><text x="72" y="55" fill="#8ae9d8" font-size="22" font-weight="700" letter-spacing="3">BTL ROBOTIC 261</text>
+<text x="48" y="124" fill="#f5f9ff" font-size="43" font-weight="700">DÂY CHUYỀN ROBOT XỬ LÝ PIN</text>
+<text x="50" y="164" fill="#b5ccdc" font-size="21">3 robot · Chạy song song · TEACH / PLAY · Mô phỏng 3D</text>
+<path d="M395 272H443M814 272H862" stroke="#83b8cb" stroke-width="3"/><path d="m432 263 11 9-11 9m419-18 11 9-11 9" stroke="#83b8cb" stroke-width="3" fill="none"/>
+<rect x="48" y="210" width="345" height="116" rx="16" fill="#203a50" stroke="#d4a650"/><rect x="48" y="210" width="7" height="116" rx="3" fill="#efb955"/><text x="74" y="251" fill="#ffce76" font-size="26" font-weight="700">R3 / CẤP PIN</text><text x="74" y="289" fill="#d3e2ef" font-size="18">Băng tải → gắp pin → đồ gá</text>
+<rect x="445" y="210" width="368" height="116" rx="16" fill="#193b53" stroke="#57b7ee"/><rect x="445" y="210" width="7" height="116" rx="3" fill="#57b7ee"/><text x="471" y="251" fill="#8ed4ff" font-size="26" font-weight="700">R1 / SIẾT BU LÔNG</text><text x="471" y="289" fill="#d3e2ef" font-size="18">Đồ gá kẹp → lắp và siết</text>
+<rect x="864" y="210" width="368" height="116" rx="16" fill="#173e45" stroke="#5de0cc"/><rect x="864" y="210" width="7" height="116" rx="3" fill="#5de0cc"/><text x="890" y="251" fill="#8aead9" font-size="26" font-weight="700">R2 / THÀNH PHẨM</text><text x="890" y="289" fill="#d3e2ef" font-size="18">Gắp pin đã siết → xếp thùng</text>
+<text x="50" y="376" fill="#89aabe" font-size="17" letter-spacing="1">PYTHON API   /   REACT + THREE.JS   /   FK · IK · I/O · JOB</text><text x="1228" y="376" text-anchor="end" fill="#8ae9d8" font-size="17">MÔ PHỎNG HỌC TẬP</text></g></svg>

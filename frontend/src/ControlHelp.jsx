@@ -3,7 +3,7 @@ import {createPortal} from 'react-dom';
 import {describeControl} from './controlHelp';
 
 export default function ControlHelp({state, offline, busy}) {
-  const latest=useRef({state,offline,busy}),target=useRef(null),box=useRef(null);
+  const latest=useRef({state,offline,busy}),target=useRef(null),box=useRef(null),visible=useRef(false);
   const [help,setHelp]=useState(null),[position,setPosition]=useState({left:12,top:12});
   latest.current={state,offline,busy};
   function refresh(element) {
@@ -18,29 +18,49 @@ export default function ControlHelp({state, offline, busy}) {
     setHelp(previous=>JSON.stringify(previous)===JSON.stringify(next)?previous:next);
   }
   useEffect(()=>{
-    function hide(){target.current?.removeAttribute('aria-describedby');target.current=null;setHelp(null);}
+    let hideTimer;
+    function dismiss(){
+      clearTimeout(hideTimer);
+      visible.current=false;target.current?.removeAttribute('aria-describedby');setHelp(null);
+    }
+    function hide(){dismiss();target.current=null;}
     function show(event){
+      if(event.pointerType==='touch')return;
       const element=event.target instanceof Element?event.target.closest('#root button, #root [role="button"], #root input, #root select, #root textarea, #root summary'):null;
+      // Keep the same target after timeout/click so polling or pointer movement
+      // cannot immediately reopen a dismissed tip. Leave and re-enter to see it again.
       if(element===target.current)return;
       hide();if(!element)return;
-      target.current=element;element.setAttribute('aria-describedby','control-help');refresh(element);
+      target.current=element;
+      visible.current=true;element.setAttribute('aria-describedby','control-help');refresh(element);
+      hideTimer=setTimeout(dismiss,2000);
     }
-    function key(event){if(event.key==='Escape')hide();}
+    function leave(event){
+      if(target.current?.contains(event.target)&&!(event.relatedTarget instanceof Node&&target.current.contains(event.relatedTarget)))hide();
+    }
+    function key(event){if(event.key==='Escape')dismiss();}
     document.addEventListener('pointerover',show,true);
-    document.addEventListener('pointermove',show,true); // Covers disabled native controls.
+    document.addEventListener('pointermove',show,true);
+    document.addEventListener('pointerout',leave,true);
+    document.addEventListener('pointerdown',dismiss,true);
     document.addEventListener('focusin',show,true);
     document.addEventListener('focusout',hide,true);
     document.addEventListener('keydown',key,true);
-    window.addEventListener('scroll',hide,true);window.addEventListener('blur',hide);
-    return()=>{hide();document.removeEventListener('pointerover',show,true);document.removeEventListener('pointermove',show,true);document.removeEventListener('focusin',show,true);document.removeEventListener('focusout',hide,true);document.removeEventListener('keydown',key,true);window.removeEventListener('scroll',hide,true);window.removeEventListener('blur',hide);};
+    window.addEventListener('scroll',hide,true);window.addEventListener('blur',hide);window.addEventListener('resize',hide);
+    return()=>{hide();document.removeEventListener('pointerover',show,true);document.removeEventListener('pointermove',show,true);document.removeEventListener('pointerout',leave,true);document.removeEventListener('pointerdown',dismiss,true);document.removeEventListener('focusin',show,true);document.removeEventListener('focusout',hide,true);document.removeEventListener('keydown',key,true);window.removeEventListener('scroll',hide,true);window.removeEventListener('blur',hide);window.removeEventListener('resize',hide);};
   },[]);
-  useEffect(()=>{if(target.current)refresh(target.current);},[state,offline,busy]);
+  useEffect(()=>{if(visible.current&&target.current)refresh(target.current);},[state,offline,busy]);
   useLayoutEffect(()=>{
     if(!help||!target.current||!box.current)return;
     const button=target.current.getBoundingClientRect(),tip=box.current.getBoundingClientRect();
-    const left=Math.max(8,Math.min(button.left,window.innerWidth-tip.width-8));
-    const top=button.bottom+8+tip.height<=window.innerHeight-8?button.bottom+8:Math.max(8,button.top-tip.height-8);
-    setPosition({left,top});
+    const right=Math.max(8,window.innerWidth-tip.width-8),bottom=Math.max(8,window.innerHeight-tip.height-8);
+    const left=Math.max(8,Math.min(button.left+(button.width-tip.width)/2,right));
+    const sideTop=Math.max(8,Math.min(button.top+(button.height-tip.height)/2,bottom));
+    // Anchor to the hovered control; flip above or beside it at viewport edges.
+    const candidates=[{left,top:button.bottom+8},{left,top:button.top-tip.height-8},
+      {left:button.left-tip.width-8,top:sideTop},{left:button.right+8,top:sideTop}];
+    const clear=candidates.find(p=>p.left>=8&&p.left<=right&&p.top>=8&&p.top<=bottom);
+    setPosition(clear||{left,top:Math.max(8,Math.min(button.bottom+8,bottom))});
   },[help]);
   return help?createPortal(<div ref={box} id="control-help" role="tooltip" className="control-help" style={position}>
     <strong>{help.title}</strong><span>{help.description}</span>

@@ -89,7 +89,7 @@
 .cell-console .tp-device .tp-lcd .tp-soft-menu button{font-size:12px;padding:6px 9px;min-height:32px}
 .tp-screen-layout{grid-template-columns:84px minmax(0,1fr);min-height:0}.cell-console .tp-device .tp-main-menu button{font-size:12px;min-height:43px;padding:7px 5px}
 .tp-job-title{font-size:13px;padding:8px;line-height:1.45;overflow-wrap:anywhere}
-.tp-device .tp-lcd .pendant-tab-body,.tp-device:has(.robot-code) .tp-lcd .pendant-tab-body{font-size:13px;line-height:1.55;height:clamp(280px,36dvh,370px);min-height:280px;max-height:370px;padding:10px;overflow:auto}
+.tp-device .tp-lcd .pendant-tab-body,.tp-device:has(.robot-code) .tp-lcd .pendant-tab-body{font-size:13px;line-height:1.55;height:clamp(360px,52dvh,560px);min-height:360px;max-height:560px;padding:10px;overflow:auto}
 .tp-lcd p,.tp-lcd .pendant-hint,.tp-lcd .coordinate-panel p{font-size:12px;line-height:1.6;overflow-wrap:anywhere}
 .tp-lcd h3{font-size:14px}.tp-lcd .pendant-section-title{font-size:12px;line-height:1.5;flex-wrap:wrap;gap:5px;letter-spacing:0}
 .cell-console .tp-device .tp-lcd button{font-size:13px;min-height:34px;line-height:1.4;white-space:normal}
@@ -188,7 +188,7 @@
 }
 @media (min-width:1100px) and (min-height:600px){
   .cell-console .cell-pendant.tp-device:not(.tp-floating):not(.panel-expanded):not(.panel-collapsed){overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-  .cell-pendant.tp-device:not(.tp-floating) .tp-lcd{min-height:300px}
+  .cell-pendant.tp-device:not(.tp-floating) .tp-lcd{min-height:clamp(460px,58dvh,700px)}
   .cell-pendant.tp-device:not(.tp-floating) .tp-keyboard{gap:3px;margin-top:5px}
   .cell-console .cell-pendant.tp-device:not(.tp-floating) .tp-keyboard button{min-height:29px;padding:2px 1px;font-size:10px;line-height:1.1}
   .cell-pendant.tp-device:not(.tp-floating) .tp-speed{padding-top:2px;padding-bottom:2px}
@@ -196,7 +196,7 @@
 }
 @media (min-width:1100px) and (min-height:600px) and (max-height:880px){
   .cell-pendant.tp-device:not(.tp-floating) .tp-speed small{display:none}
-  .cell-pendant.tp-device:not(.tp-floating) .tp-lcd{min-height:250px}
+  .cell-pendant.tp-device:not(.tp-floating) .tp-lcd{min-height:440px}
   .cell-console .cell-pendant.tp-device:not(.tp-floating) .tp-keyboard button{min-height:27px}
   .cell-console .cell-pendant.tp-device:not(.tp-floating) .tp-top-keys button{min-height:32px}
   .cell-console .cell-pendant.tp-device:not(.tp-floating) .tp-top-keys .tp-estop{width:38px;height:38px}
@@ -204,3 +204,10 @@
 
 .tp-title strong{margin-right:auto}
 .cell-console .tp-device .tp-title .tp-title-action{font-size:11px}
+
+/* Readable coordinate values on the light Teach screen. */
+.tp-lcd .teach-values input{color:#203f57;background:#fff;font-size:15px}
+
+/* Keep taught-point names legible on the light LCD, including the placeholder. */
+.tp-lcd .teach-toolbar input{color:#000;-webkit-text-fill-color:#000;caret-color:#000;background:#fff}
+.tp-lcd .teach-toolbar input::placeholder{color:#000;-webkit-text-fill-color:#000;opacity:1}
