@@ -1,0 +1,79 @@
+{
+  "created_date": "2026-12-04",
+  "purpose": "User-supplied shared reference sources for all chats using BTL Robot",
+  "files": [
+    {
+      "file": "huong_dan_thi_nghiem_robot.pdf",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\huong_dan_thi_nghiem_robot.pdf",
+      "sha256": "82C423316DDDA57AE9D81D48ECA7590D7F72CB11C36156600E28081B1D297DE0",
+      "bytes": 781191
+    },
+    {
+      "file": "All_TN-Robot.pdf",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\BTL_KTRB of Thong\\BTL_KTRB\\Hình ảnh phòng thí nghiệm\\All_TN-Robot.pdf",
+      "sha256": "96C5CF33426D4088748D1850E617076E8680C13C960B44E56D4596EDAED3C5D6",
+      "bytes": 7064178
+    },
+    {
+      "file": "MotoLab/tests/fake_sim.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\fake_sim.py",
+      "sha256": "0183B712B4DDF5BDC42A3B34FBCA87B42246BF7B7FC249326BCBCB00D619EFC0",
+      "bytes": 8631
+    },
+    {
+      "file": "MotoLab/tests/run_all.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\run_all.py",
+      "sha256": "5E295A39C60CEA3466272BA397512C0CF3CB706AA3638621D9218AC7C9F0D99D",
+      "bytes": 584
+    },
+    {
+      "file": "MotoLab/tests/test_coppelia_fake.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\test_coppelia_fake.py",
+      "sha256": "4815CB0540EF0F4B4BA0981E2D65F79EE8CB7866A9249A916D3A696CAE518438",
+      "bytes": 2791
+    },
+    {
+      "file": "MotoLab/tests/test_core.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\test_core.py",
+      "sha256": "A70868874FA11E3DAB9A9515C647DE09264D5AA7B45151F386499B12040C7A92",
+      "bytes": 6528
+    },
+    {
+      "file": "MotoLab/tests/test_kin.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\test_kin.py",
+      "sha256": "2EC9A989F5A27B9CBC81262726044F1FBD60B17577B4B20965EE7354ABDBEB2F",
+      "bytes": 2424
+    },
+    {
+      "file": "MotoLab/tests/test_labs.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\MotoLab\\MotoLab\\tests\\test_labs.py",
+      "sha256": "801F4D363FB54E0EA43C1CCFE40B8D3F0D1578BE37EF69D19F3B0A1C3FA0DCF3",
+      "bytes": 5188
+    },
+    {
+      "file": "BTL_KTRB/tools/make_sample_jobs.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\BTL_KTRB of Thong\\BTL_KTRB\\tools\\make_sample_jobs.py",
+      "sha256": "586198F40944719A6AF4F46950D3B778ADBE66EE78AEA6FC0852279C28A4976D",
+      "bytes": 14057
+    },
+    {
+      "file": "BTL_KTRB/tools/capture_screenshots.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\BTL_KTRB of Thong\\BTL_KTRB\\tools\\capture_screenshots.py",
+      "sha256": "246DEEA19699E04C50C7E8703FCBADF6BE9E4E15EF8E6CE85AECA03CD905D3D6",
+      "bytes": 4736
+    },
+    {
+      "file": "BTL_KTRB/tools/export_part_stls.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\BTL_KTRB of Thong\\BTL_KTRB\\tools\\export_part_stls.py",
+      "sha256": "CD65AEA377579F1A8B8042119EA33526CCDA7D6503C6CE7D881FD65D104622DC",
+      "bytes": 665
+    },
+    {
+      "file": "BTL_KTRB/tools/build_docx.py",
+      "original_path": "C:\\Users\\MinhThuan\\Downloads\\BTL_KTRB of Thong\\BTL_KTRB\\tools\\build_docx.py",
+      "sha256": "7CB5C4501232EC4A511552D0CE465C16991A0EEC70E536056B4AA24D8CA22475",
+      "bytes": 6594
+    }
+  ],
+  "updated_date": "2026-12-04"
+}

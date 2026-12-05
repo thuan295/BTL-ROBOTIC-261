@@ -1,0 +1,10 @@
+' I/O mô phỏng: bật IN#(1) trong menu IN/OUT để đi tiếp.
+NOP
+DOUT OT#(1) ON
+WAIT IN#(1)=ON T=30
+SET I000 1
+ADD I000 1
+MOVJ J=10,0,0,0,0,0 VJ=20
+DOUT OT#(1) OFF
+MOVJ HOME VJ=20
+END

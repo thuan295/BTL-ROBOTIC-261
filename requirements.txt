@@ -1,0 +1,2 @@
+# Python 3.11+; backend, FK/IK và tests chỉ dùng thư viện chuẩn.
+# Không cần pip install cho phiên bản hiện tại.

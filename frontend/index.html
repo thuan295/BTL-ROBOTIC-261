@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <!-- Khai báo responsive và metadata cho website mô phỏng robot. -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101b2b" />
+    <meta name="description" content="Mô phỏng trạm robot 6R tháo lắp bu lông bộ pin xe điện." />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>EDU-6R · Dây chuyền robot xử lý pin</title>
+  </head>
+  <body>
+    <!-- React quản lý giao diện; Three.js quản lý canvas trong component Workcell. -->
+    <div id="root"></div>
+    <!-- Mở file:// thì hiển thị cách khởi chạy, không để người dùng chờ API vô hạn. -->
+    <script>
+      if (location.protocol === 'file:') {
+        document.getElementById('root').innerHTML = '<main style="font:16px Segoe UI;padding:48px;max-width:760px;margin:auto"><h1>Mở website bằng Python</h1><p>Không mở trực tiếp index.html. Hãy nhấp đúp <b>CHAY_WEBSITE.cmd</b> ở thư mục gốc project và giữ cửa sổ server mở.</p><p>Hoặc chạy <code>python launch.py</code>.</p><p>Nếu Python đã chạy: <a href="http://127.0.0.1:8765/">Mở trạm mô phỏng EDU-6R</a>.</p></main>';
+      }
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

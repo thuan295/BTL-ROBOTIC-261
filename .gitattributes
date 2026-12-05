@@ -1,0 +1,9 @@
+* text=auto eol=lf
+# Route certificates hash the original Python bytes. Preserve their line endings.
+robotics/** -text
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Generated runtime artifacts stay available without dominating source review.
+frontend/dist/** linguist-generated=true
+config/*routes.json linguist-generated=true

@@ -1,0 +1,36 @@
+{
+  "name": "EDU-6R",
+  "description": "Robot 6R giả lập phục vụ học tập; không phải mô hình MotoMINI đã hiệu chuẩn.",
+  "convention": "Standard DH: Rz(theta) Tz(d) Tx(a) Rx(alpha). theta = q + offset.",
+  "dh": [
+    {"name": "J1 · Base", "a_mm": 0, "d_mm": 320, "alpha_deg": 90, "offset_deg": 0, "min_deg": -170, "max_deg": 170},
+    {"name": "J2 · Shoulder", "a_mm": 480, "d_mm": 0, "alpha_deg": 0, "offset_deg": 60, "min_deg": -100, "max_deg": 100},
+    {"name": "J3 · Elbow", "a_mm": 420, "d_mm": 0, "alpha_deg": 90, "offset_deg": -60, "min_deg": -140, "max_deg": 140},
+    {"name": "J4 · Wrist", "a_mm": 0, "d_mm": 0, "alpha_deg": -90, "offset_deg": 0, "min_deg": -180, "max_deg": 180},
+    {"name": "J5 · Pitch", "a_mm": 0, "d_mm": 0, "alpha_deg": 90, "offset_deg": 0, "min_deg": -120, "max_deg": 120},
+    {"name": "J6 · Tool", "a_mm": 0, "d_mm": 180, "alpha_deg": 0, "offset_deg": 0, "min_deg": -360, "max_deg": 360}
+  ],
+  "limits": {
+    "source": "All_TN-Robot.pdf tr.4, Bảng 1 (MotoMINI): tốc độ tối đa S 315, L 315, U 420, R 600, B 600, T 600 °/s",
+    "joint_velocity_deg_s": [315, 315, 420, 600, 600, 600],
+    "joint_accel_deg_s2": [945, 945, 1260, 1800, 1800, 1800],
+    "accel_note": "Bảng 1 không ghi gia tốc. Giả định đạt tốc độ tối đa sau khoảng 0,33 s; chỉnh tại đây nếu có số liệu đo.",
+    "movl_max_mm_s": 1000,
+    "movj_tcp_max_mm_s": 2000,
+    "tcp_note": "EDU-6R dài hơn MotoMINI (tay 480 + 420 mm). Dùng nguyên tốc độ khớp Bảng 1 thì TCP có thể vượt 5 m/s, nên AUTO giới hạn thêm tốc độ TCP.",
+    "angular_max_deg_s": 360,
+    "teach_tcp_max_mm_s": 250,
+    "override_filter_k": 2.5,
+    "manual": {
+      "levels": ["INCH", "LOW", "MED", "HIGH"],
+      "joint_deg_s": [0, 3, 10, 25],
+      "cartesian_mm_s": [0, 10, 40, 120],
+      "rotation_deg_s": [0, 5, 15, 40],
+      "high_speed_joint_deg_s": 50,
+      "high_speed_cartesian_mm_s": 250,
+      "high_speed_rotation_deg_s": 80,
+      "inch_deg": 0.1,
+      "inch_mm": 0.2
+    }
+  }
+}

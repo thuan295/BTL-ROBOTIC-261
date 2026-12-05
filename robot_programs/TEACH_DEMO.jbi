@@ -1,0 +1,7 @@
+' TEACH P000 và P001 cho robot được chọn trước khi CHECK.
+NOP
+MOVJ P000 VJ=20
+MOVL P001 V=30
+WAIT T=1
+MOVJ HOME VJ=20
+END

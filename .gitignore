@@ -1,0 +1,26 @@
+# Dependencies and local state
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.dev/
+.claude/
+.codex/
+.vscode/
+.vs/
+*.log
+*.user
+*.suo
+.env
+.env.*
+!.env.example
+
+# Generated documents and large local references
+*.pdf
+*.docx
+*.mp4
+*.zip
+*.7z
+~$*
+# frontend/dist is intentionally tracked for the Python-only launcher.

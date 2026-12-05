@@ -1,0 +1,6 @@
+' MAIN: chạy khớp mô phỏng, không kết nối robot thật
+NOP
+MOVJ J=10,0,0,0,0,0 VJ=20
+WAIT T=0.5
+MOVJ HOME VJ=20
+END

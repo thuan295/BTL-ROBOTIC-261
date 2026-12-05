@@ -1,0 +1,18 @@
+{
+  "description": "Thông số thiết bị mô phỏng của dây chuyền pin. Thời gian thiết bị/công nghệ chạy theo thời gian thực, không nhân theo SPEED.",
+  "conveyor_speed_m_s": 0.25,
+  "inspection_s": 0.8,
+  "reject_push_s": 1.2,
+  "gripper_s": 0.2,
+  "clamp_s": 0.3,
+  "spindle_s": 0.5,
+  "thread_pitch_mm": 0.8,
+  "spindle_turns": 6,
+  "torque_check_s": 0.05,
+  "bolt_feeder_s": 0.3,
+  "bolt_approach_mm": 50,
+  "bin_layers": 3,
+  "bin_exchange_s": 5.0,
+  "auto_bin_exchange": true,
+  "reject_bin_capacity": 3
+}
